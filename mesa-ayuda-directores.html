@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mesa de Ayuda TI · Vista Directiva 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#ffffff;--surface:#fff;--border:rgba(0,0,0,0.08);--text:#111827;--muted:#6b7280;--op:#3ec87a;--blue:#2eb8e6;--orange:#e07b00;--lime:#8dc63f;--navy:#2c3e6b;--red:#e74c3c;--fh:'Syne',sans-serif;--fb:'DM Sans',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)!important;font-family:var(--fb);font-size:14px;line-height:1.6;color:var(--text)}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(rgba(0,0,0,0.03) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;z-index:0}
+.scprog{position:fixed;top:0;left:0;height:3px;z-index:300;width:0%;background:linear-gradient(90deg,var(--navy),var(--blue),var(--op));transition:width .1s linear}
+.snav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);box-shadow:0 2px 16px rgba(0,0,0,.07);transform:translateY(-110%);transition:transform .35s ease}
+.snav.on{transform:translateY(0)}
+.snav-inner{padding:0 14px;display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.snav-inner::-webkit-scrollbar{display:none}
+.snav a{font-family:var(--fh);font-size:11px;font-weight:700;padding:13px 11px;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent;transition:color .2s,border-color .2s;letter-spacing:.03em}
+.snav a:hover{border-color:var(--navy);color:var(--navy)}
+.wrap{position:relative;z-index:1;max-width:100%;padding:20px 14px 60px}
+.fi{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.fi.on{opacity:1;transform:translateY(0)}
+.sec{font-family:var(--fh);font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:20px;scroll-margin-top:60px}
+.sec::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── HERO ── */
+.hero{border-radius:18px;overflow:hidden;margin-bottom:26px;display:grid;grid-template-columns:1.1fr 0.9fr;min-height:220px;box-shadow:0 6px 32px rgba(0,0,0,.14)}
+.hero-l{background:linear-gradient(135deg,#0a1628 0%,#0f2d5e 55%,#1a4b8c 100%);padding:36px 32px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.hero-l::before{content:'';position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;background:rgba(46,184,230,.07)}
+.hero-l::after{content:'';position:absolute;bottom:-30px;left:-10px;width:140px;height:140px;border-radius:50%;background:rgba(62,200,122,.06)}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;font-family:var(--fh);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--op);background:rgba(62,200,122,.12);border:1px solid rgba(62,200,122,.25);padding:5px 13px;border-radius:3px;margin-bottom:14px;width:fit-content;position:relative;z-index:1}
+.hero-badge::before{content:'';width:7px;height:7px;background:var(--op);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero-title{font-family:var(--fh);font-size:clamp(22px,2.8vw,34px);font-weight:800;color:#fff;line-height:1.05;letter-spacing:-.02em;margin-bottom:10px;position:relative;z-index:1}
+.hero-title em{font-style:normal;color:#62c8f5}
+.hero-sub{font-size:12.5px;color:rgba(255,255,255,.65);line-height:1.6;max-width:380px;position:relative;z-index:1}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1;margin-top:20px}
+.btn-primary{display:inline-flex;align-items:center;gap:7px;font-family:var(--fh);font-size:12px;font-weight:800;background:var(--op);color:#fff;padding:11px 20px;border-radius:8px;text-decoration:none;transition:all .2s;white-space:nowrap}
+.btn-primary:hover{background:#28a85f;transform:translateY(-2px);box-shadow:0 6px 18px rgba(62,200,122,.4)}
+.btn-secondary{display:inline-flex;align-items:center;gap:7px;font-family:var(--fh);font-size:12px;font-weight:800;background:rgba(255,255,255,.1);color:#fff;padding:11px 20px;border-radius:8px;text-decoration:none;border:1px solid rgba(255,255,255,.2);transition:all .2s;white-space:nowrap}
+.btn-secondary:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.hero-r{background:linear-gradient(135deg,#101c38,#0a1628);display:flex;align-items:center;justify-content:center;padding:28px;position:relative;overflow:hidden}
+.hero-r::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 28px,rgba(255,255,255,.012) 28px,rgba(255,255,255,.012) 29px)}
+
+/* ── QUÉ ES / PARA QUÉ SIRVE ── */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.intro-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:0 2px 12px rgba(0,0,0,.06);position:relative;overflow:hidden}
+.intro-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.ic-navy::before{background:linear-gradient(90deg,var(--navy),var(--blue))}
+.ic-green::before{background:linear-gradient(90deg,var(--op),var(--lime))}
+.ic-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ic-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ico-navy{background:rgba(44,62,107,.1)}.ico-green{background:rgba(62,200,122,.1)}
+.ic-title{font-family:var(--fh);font-size:14px;font-weight:800;color:var(--text)}
+.ic-sub{font-size:11px;color:var(--muted)}
+.ic-body{display:flex;flex-direction:column;gap:9px}
+.ic-point{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5}
+.ic-dot{width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.id-navy{background:var(--navy)}.id-green{background:var(--op)}
+
+/* ── PILARES / VALOR ── */
+.pilares-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+.pilar{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.pilar:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.pilar-emoji{font-size:28px;margin-bottom:10px;display:block}
+.pilar-title{font-family:var(--fh);font-size:12px;font-weight:800;margin-bottom:6px;color:var(--text)}
+.pilar-desc{font-size:11px;color:var(--muted);line-height:1.45}
+.pilar-accent{position:absolute;bottom:0;left:0;right:0;height:3px}
+.pa-orange{background:var(--orange)}.pa-blue{background:var(--blue)}.pa-green{background:var(--op)}.pa-navy{background:var(--navy)}
+
+/* ── FLUJO ANIMADO ── */
+.flujo-wrap{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 22px 30px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:26px;overflow:hidden}
+.flujo-title{font-family:var(--fh);font-size:13px;font-weight:800;margin-bottom:28px;display:flex;align-items:center;gap:8px}
+.flujo-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.flujo-steps::before{content:'';position:absolute;top:22px;left:10%;right:10%;height:3px;background:#e9edf5;border-radius:4px;z-index:0}
+.flujo-steps::after{content:'';position:absolute;top:22px;left:10%;height:3px;border-radius:4px;z-index:0;background:linear-gradient(90deg,var(--orange),#e0a000,var(--lime),var(--op),var(--blue));width:0%;transition:width 2s cubic-bezier(.4,0,.2,1)}
+.flujo-steps.animated::after{width:80%}
+.flujo-step{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1;opacity:0;transform:translateY(14px)}
+.flujo-step.step-on{animation:stepin .45s ease forwards}
+.flujo-step:nth-child(1).step-on{animation-delay:.1s}
+.flujo-step:nth-child(2).step-on{animation-delay:.35s}
+.flujo-step:nth-child(3).step-on{animation-delay:.6s}
+.flujo-step:nth-child(4).step-on{animation-delay:.85s}
+.flujo-step:nth-child(5).step-on{animation-delay:1.1s}
+@keyframes stepin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.fs-num{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:16px;font-weight:800;color:#fff;margin-bottom:12px;position:relative;transition:transform .3s,box-shadow .3s}
+.fs-num.pulse{transform:scale(1.1)}
+@keyframes ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.7);opacity:0}}
+.fs-num.pulse::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;animation:ring 1.4s ease-out infinite}
+.fn-1{background:var(--orange);color:var(--orange)}.fn-2{background:#e0a000;color:#e0a000}
+.fn-3{background:var(--lime);color:var(--lime)}.fn-4{background:var(--op);color:var(--op)}.fn-5{background:var(--blue);color:var(--blue)}
+.fn-1 span,.fn-2 span,.fn-3 span,.fn-4 span,.fn-5 span{color:#fff}
+.fs-title{font-family:var(--fh);font-size:11.5px;font-weight:800;margin-bottom:4px;color:var(--text)}
+.fs-desc{font-size:10.5px;color:var(--muted);line-height:1.45;padding:0 4px}
+
+/* ── TIPOS SOLICITUD ── */
+.tipos-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.tipo-card{border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);transition:transform .2s,box-shadow .2s}
+.tipo-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.tc-bar-red{height:4px;background:var(--red)}.tc-bar-blue{height:4px;background:var(--blue)}
+.tc-head{padding:18px 20px 14px;display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-top:none}
+.tc-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.tci-red{background:rgba(231,76,60,.12)}.tci-blue{background:rgba(46,184,230,.12)}
+.tc-label{font-family:var(--fh);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.tcl-red{color:var(--red)}.tcl-blue{color:var(--blue)}
+.tc-title{font-family:var(--fh);font-size:14px;font-weight:800;line-height:1.2}
+.tc-body{padding:0 20px 18px;border:1px solid var(--border);border-top:none;background:var(--surface)}
+.tc-desc{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:10px}
+.tc-example{display:flex;align-items:flex-start;gap:7px;font-size:11.5px;color:var(--muted);padding:6px 8px;background:var(--bg);border-radius:6px;margin-bottom:5px;line-height:1.4}
+.te-dot{width:6px;height:6px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.ted-red{background:var(--red)}.ted-blue{background:var(--blue)}
+
+/* ── SLA TABLE ── */
+.sla-wrap{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:26px}
+.sla-header{background:linear-gradient(135deg,#1a3d6e,#1e5fa8);padding:16px 20px;display:flex;align-items:center;gap:12px}
+.sla-ht{font-family:var(--fh);font-size:14px;font-weight:800;color:#fff}
+.sla-hs{font-size:11.5px;color:rgba(255,255,255,.65);margin-top:1px}
+.sla-table{width:100%;border-collapse:collapse}
+.sla-table th{font-family:var(--fh);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);background:rgba(0,0,0,.02)}
+.sla-table td{padding:13px 16px;font-size:12.5px;border-bottom:1px solid var(--border)}
+.sla-table tr:last-child td{border-bottom:none}
+.sla-table tr:hover td{background:rgba(44,62,107,.03)}
+.sla-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--fh);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px}
+.sb-red{background:rgba(231,76,60,.1);color:#c0392b;border:1px solid rgba(231,76,60,.2)}
+.sb-orange{background:rgba(224,123,0,.1);color:#b85a00;border:1px solid rgba(224,123,0,.2)}
+.sb-blue{background:rgba(46,184,230,.1);color:#0d6e94;border:1px solid rgba(46,184,230,.2)}
+.sb-green{background:rgba(62,200,122,.1);color:#1a7a45;border:1px solid rgba(62,200,122,.2)}
+.sla-priority{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.sp-red{background:var(--red)}.sp-orange{background:var(--orange)}.sp-blue{background:var(--blue)}.sp-green{background:var(--op)}
+
+/* ── POWER BI ── */
+.pbi-section{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.07);margin-bottom:26px}
+.pbi-header{background:linear-gradient(135deg,#1565c0,#1976d2);padding:16px 20px;display:flex;align-items:center;gap:14px}
+.pbi-logo{background:#f2c811;color:#1a1a1a;font-family:var(--fh);font-size:11px;font-weight:900;padding:5px 9px;border-radius:4px;letter-spacing:.05em;flex-shrink:0}
+.pbi-htitle{font-family:var(--fh);font-size:14px;font-weight:800;color:#fff;margin-bottom:2px}
+.pbi-hsub{font-size:11.5px;color:rgba(255,255,255,.7)}
+.pbi-body iframe{display:block;width:100%;height:600px;border:none}
+
+/* ── CTA FINAL ── */
+.cta-final{background:linear-gradient(135deg,#0a1628,#1a3d6e);border-radius:14px;padding:28px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta-final h2{font-family:var(--fh);font-size:17px;font-weight:800;color:#fff;margin-bottom:6px}
+.cta-final p{font-size:12px;color:rgba(255,255,255,.65);line-height:1.55;max-width:400px}
+</style>
+</head>
+<body>
+<div class="scprog" id="prog"></div>
+<nav class="snav" id="snav">
+  <div class="snav-inner">
+    <a href="#sec-que">🎯 ¿Qué es?</a>
+    <a href="#sec-valor">💡 Valor</a>
+    <a href="#sec-flujo">🔄 Proceso</a>
+    <a href="#sec-tipos">🎫 Tipos</a>
+    <a href="#sec-sla">⏱️ SLA</a>
+    <a href="#sec-dashboard">📊 Dashboard</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero fi">
+    <div class="hero-l">
+      <div>
+        <div class="hero-badge">📊 Vista Directiva · Área de Tecnología &amp; Eficiencia</div>
+        <h1 class="hero-title">Mesa de Ayuda TI<br><em>2026</em></h1>
+        <p class="hero-sub">Centralización, trazabilidad y gobierno de todos los incidentes y solicitudes tecnológicas de Inversiones Bolívar — con seguimiento en tiempo real para la dirección.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://bolivarc.sharepoint.com/sites/InteligenciaArtificial/Lists/Tickets/All%20Items.aspx?viewid=daea59a9-635c-4c31-9a79-56747db9daaa" target="_blank">🎫 Ver Estado de Tickets →</a>
+        <a class="btn-secondary" href="#sec-dashboard">📊 Ir al Dashboard</a>
+      </div>
+    </div>
+    <div class="hero-r">
+      <!-- SVG ejecutivo: laptop + métricas flotantes -->
+      <svg viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:260px">
+        <circle cx="130" cy="95" r="80" fill="rgba(46,184,230,0.04)"/>
+        <!-- Pantalla -->
+        <rect x="60" y="40" width="140" height="90" rx="8" fill="#1e293b" stroke="#2eb8e6" stroke-width="1.5"/>
+        <rect x="66" y="46" width="128" height="78" rx="4" fill="#0f172a"/>
+        <!-- Barras de dashboard en pantalla -->
+        <rect x="72" y="52" width="55" height="4" rx="2" fill="#2eb8e6" opacity=".7"/>
+        <rect x="72" y="59" width="38" height="3" rx="1.5" fill="#22c55e" opacity=".55"/>
+        <!-- Mini bar chart -->
+        <rect x="72" y="70" width="8" height="20" rx="2" fill="#3b82f6" opacity=".75"/>
+        <rect x="83" y="63" width="8" height="27" rx="2" fill="#22c55e" opacity=".75"/>
+        <rect x="94" y="67" width="8" height="23" rx="2" fill="#2eb8e6" opacity=".75"/>
+        <rect x="105" y="60" width="8" height="30" rx="2" fill="#f59e0b" opacity=".75"/>
+        <!-- Mini donut hint -->
+        <circle cx="160" cy="78" r="20" stroke="#1e40af" stroke-width="12" fill="none" opacity=".4"/>
+        <circle cx="160" cy="78" r="20" stroke="#22c55e" stroke-width="12" fill="none" stroke-dasharray="70 56" stroke-dashoffset="14" opacity=".85"/>
+        <text x="155" y="82" font-family="Arial" font-size="8" font-weight="bold" fill="white" opacity=".9">SLA</text>
+        <!-- base laptop -->
+        <rect x="95" y="130" width="70" height="8" rx="2" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <rect x="75" y="137" width="110" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+        <!-- floating badges -->
+        <g transform="translate(14,50) rotate(-6)">
+          <rect width="58" height="34" rx="7" fill="#fff" opacity=".95" stroke="#e2e8f0" stroke-width=".8"/>
+          <circle cx="10" cy="17" r="6" fill="#e07b00"/>
+          <text x="8" y="21" font-family="Arial" font-size="7" font-weight="bold" fill="white">!</text>
+          <rect x="20" y="11" width="32" height="3" rx="1.5" fill="#e2e8f0"/>
+          <rect x="20" y="17" width="22" height="3" rx="1.5" fill="#e2e8f0"/>
+          <rect x="20" y="23" width="28" height="3" rx="1.5" fill="#e2e8f0"/>
+        </g>
+        <g transform="translate(192,42) rotate(5)">
+          <rect width="58" height="34" rx="7" fill="#0f2d5e" stroke="#2eb8e6" stroke-width=".8"/>
+          <circle cx="10" cy="17" r="6" fill="#22c55e"/>
+          <text x="7" y="21" font-family="Arial" font-size="8" fill="white">✓</text>
+          <rect x="20" y="11" width="30" height="3" rx="1.5" fill="rgba(255,255,255,.3)"/>
+          <rect x="20" y="17" width="22" height="3" rx="1.5" fill="rgba(255,255,255,.2)"/>
+          <rect x="20" y="23" width="26" height="3" rx="1.5" fill="rgba(255,255,255,.15)"/>
+        </g>
+        <!-- status row bottom -->
+        <g transform="translate(50,160)"><circle cx="0" cy="0" r="13" fill="#1e293b" stroke="#e07b00" stroke-width="1.5"/><text x="-7" y="4" font-family="Arial" font-size="11">🎫</text></g>
+        <g transform="translate(90,167)"><circle cx="0" cy="0" r="13" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/><text x="-7" y="4" font-family="Arial" font-size="11">🔄</text></g>
+        <g transform="translate(130,160)"><circle cx="0" cy="0" r="13" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/><text x="-7" y="4" font-family="Arial" font-size="11">✅</text></g>
+        <g transform="translate(170,167)"><circle cx="0" cy="0" r="13" fill="#1e293b" stroke="#2eb8e6" stroke-width="1.5"/><text x="-7" y="4" font-family="Arial" font-size="11">📊</text></g>
+        <g transform="translate(210,160)"><circle cx="0" cy="0" r="13" fill="#1e293b" stroke="#8dc63f" stroke-width="1.5"/><text x="-7" y="4" font-family="Arial" font-size="11">🛡️</text></g>
+        <line x1="130" y1="130" x2="130" y2="147" stroke="#2eb8e6" stroke-width="1" stroke-dasharray="3,3" opacity=".4"/>
+        <line x1="50" y1="147" x2="210" y2="147" stroke="#334155" stroke-width="1" opacity=".35"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- QUÉ ES + PARA QUÉ SIRVE -->
+  <p class="sec fi" id="sec-que">🎯 ¿Qué es y por qué importa?</p>
+  <div class="intro-grid fi">
+    <div class="intro-card ic-navy">
+      <div class="ic-head">
+        <div class="ic-icon ico-navy">🏛️</div>
+        <div>
+          <div class="ic-title">Qué es la Mesa de Ayuda</div>
+          <div class="ic-sub">Servicio centralizado de soporte TI</div>
+        </div>
+      </div>
+      <div class="ic-body">
+        <div class="ic-point"><div class="ic-dot id-navy"></div><span>Canal único y formal para reportar cualquier falla, solicitud o mejora tecnológica en la organización.</span></div>
+        <div class="ic-point"><div class="ic-dot id-navy"></div><span>Garantiza que cada caso tenga un responsable, un estado visible y un tiempo de resolución comprometido.</span></div>
+        <div class="ic-point"><div class="ic-dot id-navy"></div><span>Reemplaza la atención informal por un proceso estructurado con trazabilidad completa para auditoría.</span></div>
+        <div class="ic-point"><div class="ic-dot id-navy"></div><span>Genera datos históricos para identificar patrones, áreas críticas y oportunidades de mejora continua.</span></div>
+      </div>
+    </div>
+    <div class="intro-card ic-green">
+      <div class="ic-head">
+        <div class="ic-icon ico-green">🚀</div>
+        <div>
+          <div class="ic-title">Por qué es clave para la dirección</div>
+          <div class="ic-sub">Impacto en operación y decisiones</div>
+        </div>
+      </div>
+      <div class="ic-body">
+        <div class="ic-point"><div class="ic-dot id-green"></div><span><strong>Visibilidad total:</strong> la dirección puede ver en tiempo real el volumen, tipo y estado de cada solicitud.</span></div>
+        <div class="ic-point"><div class="ic-dot id-green"></div><span><strong>Continuidad operativa:</strong> los incidentes críticos se priorizan y atienden con tiempos comprometidos.</span></div>
+        <div class="ic-point"><div class="ic-dot id-green"></div><span><strong>Rendición de cuentas:</strong> el equipo TI responde por métricas de cumplimiento SLA medibles.</span></div>
+        <div class="ic-point"><div class="ic-dot id-green"></div><span><strong>Toma de decisiones:</strong> los datos del dashboard permiten identificar áreas que necesitan más soporte o inversión.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PILARES DE VALOR -->
+  <p class="sec fi" id="sec-valor">💡 Pilares del servicio</p>
+  <div class="pilares-grid fi">
+    <div class="pilar">
+      <span class="pilar-emoji">📋</span>
+      <div class="pilar-title">Trazabilidad</div>
+      <div class="pilar-desc">Cada ticket tiene número, responsable, historial y estado visible en todo momento.</div>
+      <div class="pilar-accent pa-navy"></div>
+    </div>
+    <div class="pilar">
+      <span class="pilar-emoji">⚡</span>
+      <div class="pilar-title">Priorización</div>
+      <div class="pilar-desc">Los casos se clasifican por impacto y urgencia para asegurar atención al negocio.</div>
+      <div class="pilar-accent pa-orange"></div>
+    </div>
+    <div class="pilar">
+      <span class="pilar-emoji">🎯</span>
+      <div class="pilar-title">SLA Comprometido</div>
+      <div class="pilar-desc">Tiempos de respuesta definidos y medidos con meta de cumplimiento ≥ 90%.</div>
+      <div class="pilar-accent pa-blue"></div>
+    </div>
+    <div class="pilar">
+      <span class="pilar-emoji">📊</span>
+      <div class="pilar-title">Datos para decisiones</div>
+      <div class="pilar-desc">Dashboard en tiempo real con tendencias, áreas de mayor demanda y evolución mensual.</div>
+      <div class="pilar-accent pa-green"></div>
+    </div>
+  </div>
+
+  <!-- FLUJO ANIMADO -->
+  <p class="sec fi" id="sec-flujo">🔄 Cómo funciona el proceso</p>
+  <div class="flujo-wrap fi" id="flujo-wrap">
+    <div class="flujo-title">🔄 Flujo de atención de un ticket — de inicio a cierre</div>
+    <div class="flujo-steps" id="flujo-steps">
+      <div class="flujo-step">
+        <div class="fs-num fn-1"><span>1</span></div>
+        <div class="fs-title">Colaborador crea solicitud</div>
+        <div class="fs-desc">Describe el caso con evidencia adjunta en el formulario</div>
+      </div>
+      <div class="flujo-step">
+        <div class="fs-num fn-2"><span>2</span></div>
+        <div class="fs-title">Recepción y clasificación</div>
+        <div class="fs-desc">TI recibe, prioriza y asigna al especialista correcto</div>
+      </div>
+      <div class="flujo-step">
+        <div class="fs-num fn-3"><span>3</span></div>
+        <div class="fs-title">Análisis y atención</div>
+        <div class="fs-desc">El especialista trabaja en la solución dentro del SLA</div>
+      </div>
+      <div class="flujo-step">
+        <div class="fs-num fn-4"><span>4</span></div>
+        <div class="fs-title">Resolución y notificación</div>
+        <div class="fs-desc">Se aplica la solución y se notifica al colaborador</div>
+      </div>
+      <div class="flujo-step">
+        <div class="fs-num fn-5"><span>5</span></div>
+        <div class="fs-title">Cierre y registro</div>
+        <div class="fs-desc">El caso se cierra y queda registrado para trazabilidad</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPOS DE SOLICITUD -->
+  <p class="sec fi" id="sec-tipos">🎫 Tipos de solicitud que gestiona la mesa</p>
+  <div class="tipos-wrap fi">
+    <div class="tipo-card">
+      <div class="tc-bar-red"></div>
+      <div class="tc-head" style="background:var(--surface)">
+        <div class="tc-icon tci-red">🚨</div>
+        <div>
+          <div class="tc-label tcl-red">Incidente / Falla</div>
+          <div class="tc-title">"Algo que dejó de funcionar"</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-desc">Falla, interrupción, error o comportamiento inesperado. El sistema no responde o no opera como debería. Se prioriza por impacto en la continuidad.</p>
+        <div class="tc-example"><div class="te-dot ted-red"></div>"No puedo acceder a Intelisis"</div>
+        <div class="tc-example"><div class="te-dot ted-red"></div>"El correo no envía mensajes"</div>
+        <div class="tc-example"><div class="te-dot ted-red"></div>"La computadora no enciende"</div>
+      </div>
+    </div>
+    <div class="tipo-card">
+      <div class="tc-bar-blue"></div>
+      <div class="tc-head" style="background:var(--surface)">
+        <div class="tc-icon tci-blue">✨</div>
+        <div>
+          <div class="tc-label tcl-blue">Solicitud / Mejora</div>
+          <div class="tc-title">"Algo nuevo o un cambio"</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-desc">Petición de creación, habilitación o ajuste planificado: un permiso, configuración, alta de usuario o mejora funcional que aún no existe.</p>
+        <div class="tc-example"><div class="te-dot ted-blue"></div>"Necesito acceso a la carpeta de contratos"</div>
+        <div class="tc-example"><div class="te-dot ted-blue"></div>"Crear usuario para nuevo colaborador"</div>
+        <div class="tc-example"><div class="te-dot ted-blue"></div>"Instalar un programa en mi equipo"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA SLA -->
+  <p class="sec fi" id="sec-sla">⏱️ Compromisos de nivel de servicio (SLA)</p>
+  <div class="sla-wrap fi">
+    <div class="sla-header">
+      <div style="font-size:22px">⏱️</div>
+      <div>
+        <div class="sla-ht">Tiempos de Atención Comprometidos</div>
+        <div class="sla-hs">Medidos en horas hábiles · Meta de cumplimiento ≥ 90%</div>
+      </div>
+    </div>
+    <table class="sla-table">
+      <thead>
+        <tr>
+          <th>Tipo de caso</th>
+          <th>Prioridad</th>
+          <th>Tiempo de respuesta</th>
+          <th>Tiempo de resolución</th>
+          <th>Estado SLA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sistema crítico caído</strong><br><span style="font-size:11px;color:var(--muted)">Sin acceso total a herramienta clave</span></td>
+          <td><span class="sla-badge sb-red">🔴 Crítica</span></td>
+          <td style="font-family:var(--fh);font-weight:800;color:var(--red)">Inmediato</td>
+          <td style="font-family:var(--fh);font-weight:800;color:var(--red)">Mismo día</td>
+          <td><span class="sla-badge sb-red">Escalado directo</span></td>
+        </tr>
+        <tr>
+          <td><strong>Incidente de impacto alto</strong><br><span style="font-size:11px;color:var(--muted)">Falla que afecta área o proceso</span></td>
+          <td><span class="sla-badge sb-orange">🟠 Alta</span></td>
+          <td style="font-family:var(--fh);font-weight:800;color:var(--orange)">2h hábiles</td>
+          <td style="font-family:var(--fh);font-weight:800;color:var(--orange)">24h hábiles</td>
+          <td><span class="sla-badge sb-orange">Prioridad 1</span></td>
+        </tr>
+        <tr>
+          <td><strong>Incidente general</strong><br><span style="font-size:11px;color:var(--muted)">Error o falla individual</span></td>
+          <td><span class="sla-badge sb-blue">🔵 Media</span></td>
+          <td style="font-family:var(--fh);font-weight:800;color:var(--blue)">4h hábiles</td>
+          <td style="font-family:var(--fh);font-weight:800;color:var(--blue)">48h hábiles</td>
+          <td><span class="sla-badge sb-blue">Estándar</span></td>
+        </tr>
+        <tr>
+          <td><strong>Solicitud / Mejora</strong><br><span style="font-size:11px;color:var(--muted)">Nueva configuración o acceso</span></td>
+          <td><span class="sla-badge sb-green">🟢 Normal</span></td>
+          <td style="font-family:var(--fh);font-weight:800;color:var(--op)">8h hábiles</td>
+          <td style="font-family:var(--fh);font-weight:800;color:var(--op)">72h hábiles</td>
+          <td><span class="sla-badge sb-green">Planificado</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- POWER BI -->
+  <p class="sec" id="sec-dashboard" style="opacity:1;transform:none">📊 Dashboard de Seguimiento en Tiempo Real</p>
+  <div class="pbi-section" style="opacity:1;transform:none;margin-bottom:26px">
+    <div class="pbi-header">
+      <div class="pbi-logo">PBI</div>
+      <div>
+        <div class="pbi-htitle">Dashboard Ticketera de Tecnología 2026</div>
+        <div class="pbi-hsub">Tickets abiertos · Resueltos · Tiempo promedio · Cumplimiento SLA · Evolución mensual</div>
+      </div>
+    </div>
+    <div class="pbi-body">
+      <iframe title="Dashboard Ticketera de Tecnología 2026" src="https://app.powerbi.com/view?r=eyJrIjoiNzQ2MTMzNDEtMzQzYi00MTg3LWE1ZWMtMzE4ZTkyN2Y1MjBkIiwidCI6IjdmZjNiMDE3LTJhNWItNDA0Mi1hMmVkLTk1NWM2ODM4ZWYyOSJ9" frameborder="0" allowFullScreen="true"></iframe>
+    </div>
+  </div>
+
+  <!-- CTA FINAL -->
+  <div class="cta-final fi">
+    <div>
+      <h2>🎫 Ver el estado actual de todos los tickets</h2>
+      <p>Accede al listado completo en SharePoint con filtros por estado, área, tipo y fecha. Visibilidad total del servicio en tiempo real para la dirección.</p>
+    </div>
+    <a class="btn-primary" style="font-size:13px;padding:13px 24px" href="https://bolivarc.sharepoint.com/sites/InteligenciaArtificial/Lists/Tickets/All%20Items.aspx?viewid=daea59a9-635c-4c31-9a79-56747db9daaa" target="_blank">
+      🎫 Ver todos los tickets →
+    </a>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  var snav=document.getElementById('snav');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+    snav.classList.toggle('on',window.scrollY>120);
+  });
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}});
+    },{threshold:0.08});
+    document.querySelectorAll('.fi').forEach(function(el){obs.observe(el);});
+  } else {
+    document.querySelectorAll('.fi').forEach(function(el){el.classList.add('on');});
+  }
+
+  // Flujo animation
+  var fw=document.getElementById('flujo-wrap');
+  var fs=document.getElementById('flujo-steps');
+  if(fw && fs){
+    var triggered=false;
+    var fo=new IntersectionObserver(function(e){
+      e.forEach(function(en){
+        if(en.isIntersecting && !triggered){
+          triggered=true;
+          fs.querySelectorAll('.flujo-step').forEach(function(s){s.classList.add('step-on');});
+          setTimeout(function(){fs.classList.add('animated');},200);
+          fs.querySelectorAll('.fs-num').forEach(function(n,i){
+            setTimeout(function(){n.classList.add('pulse');},i*250+500);
+          });
+          fo.disconnect();
+        }
+      });
+    },{threshold:0.3});
+    fo.observe(fw);
+  }
+})();
+</script>
+</body>
+</html>
